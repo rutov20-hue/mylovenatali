@@ -23,10 +23,24 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%);
+            background: linear-gradient(135deg, #ffc0e0, #ffffff, #ffb3d9, #ffffff, #ffd0eb);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
             color: #333;
             min-height: 100vh;
             overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
         }
 
         #app {
@@ -430,12 +444,8 @@
             if (targetPage) {
                 targetPage.classList.add('active');
                 
-                // Start hearts on welcome and final pages
-                if (pageId === 'welcome' || pageId === 'final') {
-                    startHearts();
-                } else {
-                    stopHearts();
-                }
+                // Start hearts on ALL pages now!
+                startHearts();
                 
                 // Initialize game
                 if (pageId === 'memoryGame') {
